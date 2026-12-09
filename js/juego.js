@@ -7,6 +7,11 @@ if (!usuario) {
 
 const parametros = new URLSearchParams(window.location.search);
 const nivel = Number(parametros.get("nivel")) || 1;
+const nivelesCompletados = Number(localStorage.getItem("nivelesCompletados")) || 0;
+
+if (nivel < 1 || nivel > 5 || nivel > nivelesCompletados + 1) {
+    window.location.href = "niveles.html";
+}
 
 const preguntas = {
 
@@ -106,19 +111,61 @@ const preguntas = {
             ],
             respuesta: 2
         }
+    ],
+    2: [
+        { pregunta: "¿Qué palabra declara una constante en JavaScript?", opciones: ["let", "const", "var", "static"], respuesta: 1 },
+        { pregunta: "¿Qué operador compara valor y tipo?", opciones: ["=", "==", "===", "!="], respuesta: 2 },
+        { pregunta: "¿Qué tipo de dato representa verdadero o falso?", opciones: ["String", "Number", "Boolean", "Array"], respuesta: 2 },
+        { pregunta: "¿Cómo se declara una función tradicional?", opciones: ["function sumar()", "make sumar()", "func sumar()", "def sumar()"], respuesta: 0 },
+        { pregunta: "¿Qué método muestra texto en la consola?", opciones: ["console.print()", "console.log()", "print()", "alert.log()"], respuesta: 1 },
+        { pregunta: "¿Cómo se obtiene la longitud de un texto?", opciones: ["length()", "texto.length", "texto.size", "getLength"], respuesta: 1 },
+        { pregunta: "¿Qué operador representa la suma?", opciones: ["+", "-", "*", "&"], respuesta: 0 },
+        { pregunta: "¿Qué estructura almacena varios valores?", opciones: ["Array", "Boolean", "Function", "Number"], respuesta: 0 },
+        { pregunta: "¿Qué valor representa ausencia de valor en JavaScript?", opciones: ["none", "zero", "null", "empty"], respuesta: 2 },
+        { pregunta: "¿Qué convierte texto a entero?", opciones: ["parseInt()", "toText()", "stringify()", "random()"], respuesta: 0 }
+    ],
+    3: [
+        { pregunta: "¿Qué palabra inicia una condición?", opciones: ["repeat", "if", "case", "when"], respuesta: 1 },
+        { pregunta: "¿Qué bloque se ejecuta si no se cumple el if?", opciones: ["else", "loop", "try", "switch"], respuesta: 0 },
+        { pregunta: "¿Qué bucle puede usar una condición?", opciones: ["while", "class", "const", "return"], respuesta: 0 },
+        { pregunta: "¿Qué bucle recorre elementos de un arreglo?", opciones: ["for", "print", "import", "catch"], respuesta: 0 },
+        { pregunta: "¿Qué instrucción termina un bucle?", opciones: ["stop", "exit", "break", "end"], respuesta: 2 },
+        { pregunta: "¿Qué operador lógico significa Y?", opciones: ["||", "&&", "!", "??"], respuesta: 1 },
+        { pregunta: "¿Qué operador lógico significa O?", opciones: ["&&", "||", "==", "++"], respuesta: 1 },
+        { pregunta: "¿Qué operador invierte un valor booleano?", opciones: ["!", "&&", "||", "="], respuesta: 0 },
+        { pregunta: "¿Qué estructura selecciona opciones múltiples?", opciones: ["switch", "array", "object", "function"], respuesta: 0 },
+        { pregunta: "¿Qué palabra reinicia una iteración?", opciones: ["continue", "again", "repeat", "loop"], respuesta: 0 }
+    ],
+    4: [
+        { pregunta: "¿Cómo se escribe un arreglo vacío?", opciones: ["{}", "[]", "()", "||"], respuesta: 1 },
+        { pregunta: "¿Qué índice tiene el primer elemento?", opciones: ["-1", "0", "1", "null"], respuesta: 1 },
+        { pregunta: "¿Qué método agrega al final de un arreglo?", opciones: ["push()", "pop()", "shift()", "join()"], respuesta: 0 },
+        { pregunta: "¿Qué método elimina el último elemento?", opciones: ["push()", "pop()", "slice()", "map()"], respuesta: 1 },
+        { pregunta: "¿Cómo se define una propiedad de objeto?", opciones: ["clave: valor", "clave=valor", "clave->valor", "clave valor"], respuesta: 0 },
+        { pregunta: "¿Qué método transforma cada elemento de un arreglo?", opciones: ["map()", "filter()", "find()", "reduce()"], respuesta: 0 },
+        { pregunta: "¿Qué método filtra elementos?", opciones: ["filter()", "sort()", "push()", "pop()"], respuesta: 0 },
+        { pregunta: "¿Qué propiedad obtiene el tamaño de un arreglo?", opciones: ["size", "count", "length", "capacity"], respuesta: 2 },
+        { pregunta: "¿Cómo accedes a la propiedad nombre de un objeto?", opciones: ["obj.nombre", "obj->nombre", "obj[nombre]", "obj.name()"], respuesta: 0 },
+        { pregunta: "¿Qué método convierte un objeto a texto JSON?", opciones: ["JSON.stringify()", "JSON.parse()", "JSON.object()", "JSON.write()"], respuesta: 0 }
+    ],
+    5: [
+        { pregunta: "¿Qué palabra devuelve un valor de una función?", opciones: ["send", "return", "back", "yield"], respuesta: 1 },
+        { pregunta: "¿Cómo se crea una función flecha?", opciones: ["=>", "->", "==>", "::"], respuesta: 0 },
+        { pregunta: "¿Qué son los parámetros?", opciones: ["Valores recibidos por una función", "Errores", "Archivos", "Variables globales"], respuesta: 0 },
+        { pregunta: "¿Qué permite desestructurar un arreglo?", opciones: ["const [a,b] = arr", "const arr()", "[arr] -> b", "arr.get()"], respuesta: 0 },
+        { pregunta: "¿Qué operador proporciona valor predeterminado?", opciones: ["??", "&&", "||", "++"], respuesta: 0 },
+        { pregunta: "¿Qué convierte texto JSON a objeto?", opciones: ["JSON.parse()", "JSON.text()", "parseJSON()", "JSON.object()"], respuesta: 0 },
+        { pregunta: "¿Qué método de arreglo combina todos sus elementos?", opciones: ["reduce()", "join()", "map()", "slice()"], respuesta: 0 },
+        { pregunta: "¿Qué palabra crea una clase?", opciones: ["class", "object", "prototype", "struct"], respuesta: 0 },
+        { pregunta: "¿Qué palabra permite esperar una promesa?", opciones: ["await", "wait", "pause", "sleep"], respuesta: 0 },
+        { pregunta: "¿Qué manejo captura errores asincrónicos?", opciones: ["try/catch", "if/else", "for/while", "push/pop"], respuesta: 0 }
     ]
-
 };
 
 const preguntasNivel = preguntas[nivel];
 
 if (!preguntasNivel) {
     alert("Este nivel todavía no está disponible.");
-    window.location.href = "niveles.html";
-}
-
-if (!preguntasNivel) {
-    alert("Este nivel todavía no tiene preguntas.");
     window.location.href = "niveles.html";
 }
 

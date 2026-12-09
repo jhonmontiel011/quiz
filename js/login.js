@@ -18,6 +18,7 @@ formulario.addEventListener("submit", function(event) {
 
     if (!usuarioEncontrado) {
         mensaje.textContent = "Correo o contraseña incorrectos.";
+        mensaje.style.color = "#ff5c70";
         return;
     }
 
