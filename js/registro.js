@@ -1,5 +1,7 @@
 const formulario = document.getElementById("formRegistro");
 const mensaje = document.getElementById("mensaje");
+const patronNombre = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/;
+const patronTelefono = /^\+?[0-9\s()-]+$/;
 
 formulario.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -13,18 +15,37 @@ formulario.addEventListener("submit", function (event) {
     const contrasena = document.getElementById("contrasena").value;
     const confirmar = document.getElementById("confirmar").value;
 
-    if (nombres.length < 2 || apellidos.length < 2) {
-        mostrarMensaje("Ingresa nombres y apellidos válidos.", "#ff5c70");
+    if (nombres.length < 2 || nombres.length > 40 || !patronNombre.test(nombres)
+        || apellidos.length < 2 || apellidos.length > 40 || !patronNombre.test(apellidos)) {
+        mostrarMensaje("Nombres y apellidos deben tener entre 2 y 40 letras; solo se permiten espacios, guiones y apóstrofos.", "#ff5c70");
         return;
     }
 
-    if (edad < 13 || edad > 100) {
+    if (!Number.isInteger(edad) || edad < 13 || edad > 100) {
         mostrarMensaje("Debes tener entre 13 y 100 años.", "#ff5c70");
         return;
     }
 
-    if (contrasena.length < 8) {
-        mostrarMensaje("La contraseña debe tener al menos 8 caracteres.", "#ff5c70");
+    if (!sexo) {
+        mostrarMensaje("Selecciona una opción de sexo.", "#ff5c70");
+        return;
+    }
+
+    if (correo.length < 6 || correo.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+        mostrarMensaje("Ingresa un correo válido de 6 a 254 caracteres.", "#ff5c70");
+        return;
+    }
+
+    const digitosTelefono = telefono.replace(/\D/g, "").length;
+    if (!patronTelefono.test(telefono) || digitosTelefono < 7 || digitosTelefono > 15) {
+        mostrarMensaje("El teléfono debe tener entre 7 y 15 dígitos y solo puede incluir +, espacios, guiones o paréntesis.", "#ff5c70");
+        return;
+    }
+
+    if (contrasena.length < 8 || contrasena.length > 20
+        || !/[a-z]/.test(contrasena) || !/[A-Z]/.test(contrasena) || !/[0-9]/.test(contrasena)
+        || /\s/.test(contrasena)) {
+        mostrarMensaje("La contraseña debe tener de 8 a 20 caracteres, sin espacios, con al menos una mayúscula, una minúscula y un número.", "#ff5c70");
         return;
     }
 

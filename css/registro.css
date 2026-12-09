@@ -53,6 +53,12 @@
     font-size: 14px;
 }
 
+.ayuda {
+    color: #aeb5c5;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
 .campo input,
 .campo select {
     width: 100%;
